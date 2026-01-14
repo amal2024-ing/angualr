@@ -1,0 +1,134 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <!-- Left Panel - Branding -->
+    <div class="login-left">
+      <div class="brand-container">
+        <div class="brand-icon">📚</div>
+        <h1 class="brand-title">BiblioTech</h1>
+        <p class="brand-subtitle">Système de Gestion de Bibliothèque Moderne</p>
+      </div>
+      <div class="features">
+        <div class="feature-item">
+          <span class="feature-icon">✨</span>
+          <span>Gestion Simple</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔒</span>
+          <span>Sécurisé</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <span>Rapide & Fluide</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Panel - Login Form -->
+    <div class="login-right">
+      <div class="form-container">
+        <div class="form-header">
+          <h2>Connexion</h2>
+          <p>Accédez à votre compte</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="error">
+          <span class="error-icon">⚠️</span>
+          <span>{{ error }}</span>
+        </div>
+
+        <!-- Login Form -->
+        <form (ngSubmit)="onSubmit()">
+          <!-- Username -->
+          <div class="form-group">
+            <label for="username" class="form-label">
+              <span class="label-icon">👤</span>
+              Nom d'utilisateur
+            </label>
+            <input
+              type="text"
+              id="username"
+              [(ngModel)]="username"
+              name="username"
+              class="form-input"
+              placeholder="Entrez votre nom d'utilisateur"
+              [ngClass]="{ 'error': submitted && !username }"
+              required
+            />
+            <span class="error-text" *ngIf="submitted && !username">
+              Le nom d'utilisateur est requis
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <div class="label-wrapper">
+              <label for="password" class="form-label">
+                <span class="label-icon">🔐</span>
+                Mot de passe
+              </label>
+            </div>
+            <div class="password-wrapper">
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                id="password"
+                [(ngModel)]="password"
+                name="password"
+                class="form-input"
+                placeholder="Entrez votre mot de passe"
+                [ngClass]="{ 'error': submitted && !password }"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                (click)="togglePasswordVisibility()"
+                title="Afficher/Masquer le mot de passe"
+              >
+                {{ showPassword ? '👁️' : '👁️‍🗨️' }}
+              </button>
+            </div>
+            <span class="error-text" *ngIf="submitted && !password">
+              Le mot de passe est requis
+            </span>
+          </div>
+
+          <!-- Remember Me -->
+          <div class="form-group checkbox-group">
+            <input type="checkbox" id="remember" class="checkbox-input" />
+            <label for="remember" class="checkbox-label">Se souvenir de moi</label>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="btn btn-login"
+            [disabled]="loading"
+            [ngClass]="{ 'loading': loading }"
+          >
+            <span *ngIf="!loading" class="btn-content">
+              <span class="btn-icon">→</span>
+              Se connecter
+            </span>
+            <span *ngIf="loading" class="btn-content loading-spinner">
+              <span class="spinner"></span>
+              Connexion en cours...
+            </span>
+          </button>
+
+          <!-- Divider -->
+          <div class="divider">
+            <span>ou</span>
+          </div>
+
+         
+        </form>
+
+        <!-- Footer -->
+        <div class="form-footer">
+          <p>© 2025 BiblioTech. Tous droits réservés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

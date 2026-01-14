@@ -1,0 +1,105 @@
+<div class="container">
+  <h2>{{ isAdmin() ? 'Gestion des Emprunts' : 'Mes Emprunts' }}</h2>
+
+  <!-- ✅ ADMIN SEULEMENT: Formulaire d'emprunt -->
+  <div class="card" *ngIf="isAdmin()">
+    <h3>Enregistrer un nouvel emprunt</h3>
+    <form (ngSubmit)="emprunterLivre()">
+      <div class="form-group">
+        <label>Sélectionner un livre disponible:</label>
+        <select [(ngModel)]="selectedLivreId" name="livreId" required class="form-control">
+          <option value="" disabled>-- Choisir un livre --</option>
+          <option *ngFor="let livre of livres" [value]="livre.id">
+            {{ livre.titre }} ({{ livre.auteur }})
+          </option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Sélectionner un utilisateur:</label>
+        <select [(ngModel)]="selectedUserId" name="userId" required class="form-control">
+          <option value="" disabled>-- Choisir un utilisateur --</option>
+          <option *ngFor="let user of users" [value]="user.id">
+            {{ user.username }}
+          </option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">Enregistrer l'emprunt</button>
+    </form>
+  </div>
+
+  <!-- Message d'information pour LECTEUR -->
+  <div *ngIf="isLecteur()" class="alert alert-info">
+    📚 Voici la liste de vos emprunts. Pour emprunter un nouveau livre, rendez-vous dans la section "Livres".
+  </div>
+
+  <!-- Emprunts en cours -->
+  <div class="card">
+    <h3>{{ isAdmin() ? 'Emprunts en cours' : 'Mes emprunts en cours' }}</h3>
+    <div *ngIf="getEmpruntsEnCours().length === 0" class="alert alert-info">
+      {{ isAdmin() ? 'Aucun emprunt en cours' : 'Vous n\'avez aucun emprunt en cours' }}
+    </div>
+    <table class="table" *ngIf="getEmpruntsEnCours().length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Livre</th>
+          <th *ngIf="isAdmin()">Utilisateur</th>
+          <th>Date d'emprunt</th>
+          <th *ngIf="isAdmin()">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of getEmpruntsEnCours()">
+          <td>{{ emprunt.id }}</td>
+          <td>
+            <strong>{{ emprunt.livre.titre }}</strong><br>
+            <small>{{ emprunt.livre.auteur }}</small>
+          </td>
+          <td *ngIf="isAdmin()">{{ emprunt.lecteur.username }}</td>
+          <td>{{ emprunt.dateEmprunt | date:'dd/MM/yyyy' }}</td>
+          <td *ngIf="isAdmin()">
+            <button (click)="retourLivre(emprunt.id!)" class="btn btn-success btn-sm">
+              ✅ Enregistrer le retour
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- Message pour LECTEUR avec emprunts en cours -->
+    <div *ngIf="isLecteur() && getEmpruntsEnCours().length > 0" class="alert alert-warning" style="margin-top: 15px;">
+      ⏳ Vos emprunts sont en attente de retour. Seul l'administrateur peut enregistrer le retour des livres.
+    </div>
+  </div>
+
+  <!-- Emprunts terminés -->
+  <div class="card">
+    <h3>{{ isAdmin() ? 'Emprunts terminés' : 'Mon historique d\'emprunts' }}</h3>
+    <div *ngIf="getEmpruntsTermines().length === 0" class="alert alert-info">
+      {{ isAdmin() ? 'Aucun emprunt terminé' : 'Vous n\'avez aucun historique d\'emprunt' }}
+    </div>
+    <table class="table" *ngIf="getEmpruntsTermines().length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Livre</th>
+          <th *ngIf="isAdmin()">Utilisateur</th>
+          <th>Date d'emprunt</th>
+          <th>Date de retour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emprunt of getEmpruntsTermines()">
+          <td>{{ emprunt.id }}</td>
+          <td>
+            <strong>{{ emprunt.livre.titre }}</strong><br>
+            <small>{{ emprunt.livre.auteur }}</small>
+          </td>
+          <td *ngIf="isAdmin()">{{ emprunt.lecteur.username }}</td>
+          <td>{{ emprunt.dateEmprunt | date:'dd/MM/yyyy' }}</td>
+          <td>{{ emprunt.dateRetour | date:'dd/MM/yyyy' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>Bienvenue, {{ currentUser?.username || 'Utilisateur' }}! 👋</h1>
+      <p class="header-subtitle">Voici un aperçu de votre bibliothèque</p>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Chargement des statistiques...</p>
+  </div>
+
+  <!-- Statistics Cards -->
+  <div class="stats-grid" *ngIf="!loading">
+    <!-- Livres Card -->
+    <div class="stat-card livres-card">
+      <div class="card-icon">📚</div>
+      <div class="card-content">
+        <h3>Livres Totaux</h3>
+        <p class="stat-number">{{ totalLivres }}</p>
+        <p class="stat-subtitle">{{ livresDisponibles }} disponibles</p>
+      </div>
+      <div class="card-gradient"></div>
+    </div>
+
+    <!-- Users Card -->
+    <div class="stat-card users-card">
+      <div class="card-icon">👥</div>
+      <div class="card-content">
+        <h3>Utilisateurs</h3>
+        <p class="stat-number">{{ totalUsers }}</p>
+        <p class="stat-subtitle">Lecteurs actifs</p>
+      </div>
+      <div class="card-gradient"></div>
+    </div>
+
+    <!-- Emprunts Card -->
+    <div class="stat-card emprunts-card">
+      <div class="card-icon">📤</div>
+      <div class="card-content">
+        <h3>Emprunts</h3>
+        <p class="stat-number">{{ totalEmprunts }}</p>
+        <p class="stat-subtitle">{{ empruntsEnCours }} en cours</p>
+      </div>
+      <div class="card-gradient"></div>
+    </div>
+
+    <!-- Disponibilité Card -->
+    <div class="stat-card disponibilite-card">
+      <div class="card-icon">✅</div>
+      <div class="card-content">
+        <h3>Disponibilité</h3>
+        <p class="stat-number">{{ ((livresDisponibles / totalLivres) * 100 | number:'1.0-0') }}%</p>
+        <p class="stat-subtitle">Taux de disponibilité</p>
+      </div>
+      <div class="card-gradient"></div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="quick-actions" *ngIf="!loading">
+    <h2>Actions Rapides</h2>
+    <div class="actions-grid">
+      <a routerLink="/livres" class="action-btn livres-btn">
+        <span class="btn-icon">📚</span>
+        <span class="btn-text">Gestion des Livres</span>
+        <span class="btn-arrow">→</span>
+      </a>
+      <a routerLink="/users" class="action-btn users-btn">
+        <span class="btn-icon">👥</span>
+        <span class="btn-text">Gestion des Utilisateurs</span>
+        <span class="btn-arrow">→</span>
+      </a>
+      <a routerLink="/emprunts" class="action-btn emprunts-btn">
+        <span class="btn-icon">📤</span>
+        <span class="btn-text">Gestion des Emprunts</span>
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</div>

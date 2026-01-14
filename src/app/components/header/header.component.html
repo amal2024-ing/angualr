@@ -1,0 +1,41 @@
+<header class="app-header">
+  <div class="header-content">
+    <!-- Left: Logo/Title -->
+    <div class="header-left">
+      <h1 class="app-title">📚 BiblioTech</h1>
+    </div>
+
+    <!-- Right: User Info + Logout -->
+    <div class="header-right">
+      <div class="role-indicator" [ngClass]="'role-' + (userRole | lowercase)">
+        {{ userRole || 'Sans rôle' }}
+      </div>
+      <div class="user-section">
+        <span class="user-welcome">Bienvenue, {{ currentUser?.username || 'Utilisateur' }}</span>
+        
+        <div class="user-menu-container">
+          <button class="user-btn" (click)="toggleUserMenu()">
+            <span class="user-avatar">{{ (currentUser?.username || 'U').charAt(0).toUpperCase() }}</span>
+            <span class="dropdown-icon">▼</span>
+          </button>
+
+          <!-- Dropdown Menu -->
+          <div class="dropdown-menu" [ngClass]="{ 'show': showUserMenu }">
+            <a href="#" class="menu-item">
+              <span class="menu-icon">⚙️</span>
+              Paramètres
+            </a>
+            <a href="#" class="menu-item">
+              <span class="menu-icon">📋</span>
+              Rapports
+            </a>
+            <button (click)="logout()" class="menu-item logout-item">
+              <span class="menu-icon">🚪</span>
+              Déconnexion
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

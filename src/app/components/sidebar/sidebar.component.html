@@ -1,0 +1,79 @@
+<aside class="sidebar" [ngClass]="{ 'expanded': isExpanded, 'collapsed': !isExpanded }">
+  <!-- Logo Section -->
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <span class="logo-icon">📚</span>
+      <span class="logo-text" *ngIf="isExpanded">BiblioTech</span>
+    </div>
+    <button class="toggle-btn" (click)="toggleSidebar()" title="Réduire/Agrandir">
+      <span *ngIf="isExpanded">⬅️</span>
+      <span *ngIf="!isExpanded">➡️</span>
+    </button>
+  </div>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <!-- ADMIN voir: Tableau de bord + label -->
+      <p class="nav-label" *ngIf="isExpanded && userRole === 'ADMIN'">Menu Principal</p>
+      <!-- LECTEUR ne voit pas de label, juste les livres -->
+
+      <ul class="nav-list">
+        <!-- Afficher les menus selon le rôle -->
+        <li *ngFor="let item of menuItems" class="nav-item">
+          <a
+            [routerLink]="item.route"
+            [routerLinkActive]="'active'"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+            [title]="item.description"
+          >
+            <span class="nav-icon">{{ item.icon }}</span>
+            <span class="nav-text">{{ item.label }}</span>
+            <span class="nav-description" *ngIf="isExpanded">{{ item.description }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Badge du rôle -->
+    <div class="role-badge" *ngIf="isExpanded && userRole">
+      <span [ngClass]="'role-' + (userRole | lowercase)">{{ userRole }}</span>
+    </div>
+  </nav>
+
+  <!-- User Profile Section -->
+  <div class="sidebar-footer">
+    <div class="user-card" (click)="toggleUserMenu()">
+      <div class="user-avatar">
+        <span>{{ (currentUser?.username || 'U').charAt(0).toUpperCase() }}</span>
+      </div>
+      <div class="user-info" *ngIf="isExpanded">
+        <p class="user-name">{{ currentUser?.username || 'Utilisateur' }}</p>
+        <p class="user-role">{{ userRole || 'Sans rôle' }}</p>
+      </div>
+      <span class="dropdown-icon" *ngIf="isExpanded">▼</span>
+    </div>
+
+    <!-- User Menu Dropdown -->
+    <div class="user-menu" [ngClass]="{ 'show': showUserMenu }" *ngIf="isExpanded">
+      <a href="#" class="menu-item">
+        <span class="menu-icon">⚙️</span>
+        Paramètres
+      </a>
+      <a href="#" class="menu-item">
+        <span class="menu-icon">❓</span>
+        Aide
+      </a>
+      <button (click)="logout()" class="menu-item logout-btn">
+        <span class="menu-icon">🚪</span>
+        Déconnexion
+      </button>
+    </div>
+
+    <!-- Solo Logout Button (when collapsed) -->
+    <button *ngIf="!isExpanded" class="logout-btn-solo" (click)="logout()" title="Déconnexion">
+      🚪
+    </button>
+  </div>
+</aside>

@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Gestion des Utilisateurs</h2>
+
+  <!-- Formulaire d'ajout -->
+  <div class="card">
+    <h3>Ajouter un nouvel utilisateur</h3>
+    <form (ngSubmit)="addUser()">
+      <div class="form-group">
+        <label>Nom d'utilisateur:</label>
+        <input type="text" [(ngModel)]="newUser.username" name="username" required class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Mot de passe:</label>
+        <input type="password" [(ngModel)]="newUser.password" name="password" required class="form-control">
+      </div>
+      <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+  </div>
+
+  <!-- Liste des utilisateurs -->
+  <div class="card">
+    <h3>Liste des utilisateurs</h3>
+    <div *ngIf="users.length === 0" class="alert alert-info">
+      Aucun utilisateur disponible
+    </div>
+    <table class="table" *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom d'utilisateur</th>
+          <th>Rôle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.username }}</td>
+          <td>{{ user.role?.role || 'N/A' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

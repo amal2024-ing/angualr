@@ -1,0 +1,109 @@
+<div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+    <h2>{{ isAdmin() ? 'Gestion des Livres' : 'Catalogue des Livres' }}</h2>
+    <button *ngIf="isAdmin()" (click)="downloadPDF()" class="btn btn-primary" title="Télécharger le rapport PDF">
+      <span>📥</span> Télécharger Rapport PDF
+    </button>
+  </div>
+
+  <!-- ✅ ADMIN SEULEMENT: Formulaire d'ajout -->
+  <div class="card" *ngIf="isAdmin()">
+    <h3>Ajouter un nouveau livre</h3>
+    <form (ngSubmit)="addLivre()">
+      <div class="form-group">
+        <label>Titre:</label>
+        <input type="text" [(ngModel)]="newLivre.titre" name="titre" required class="form-control">
+      </div>
+      <div class="form-group">
+        <label>Auteur:</label>
+        <input type="text" [(ngModel)]="newLivre.auteur" name="auteur" required class="form-control">
+      </div>
+      <div class="form-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="newLivre.disponible" name="disponible">
+          Disponible
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+  </div>
+
+  <!-- ✅ ADMIN SEULEMENT: Modal d'édition -->
+  <div class="modal" *ngIf="isEditing && selectedLivre && isAdmin()">
+    <div class="modal-content">
+      <h3>Modifier le livre</h3>
+      <form (ngSubmit)="updateLivre()">
+        <div class="form-group">
+          <label>Titre:</label>
+          <input type="text" [(ngModel)]="selectedLivre.titre" name="titre" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label>Auteur:</label>
+          <input type="text" [(ngModel)]="selectedLivre.auteur" name="auteur" required class="form-control">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" [(ngModel)]="selectedLivre.disponible" name="disponible">
+            Disponible
+          </label>
+        </div>
+        <div class="button-group">
+          <button type="submit" class="btn btn-success">Mettre à jour</button>
+          <button type="button" (click)="cancelEdit()" class="btn btn-secondary">Annuler</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Liste des livres -->
+  <div class="card">
+    <h3>{{ isAdmin() ? 'Liste des livres' : 'Livres disponibles' }}</h3>
+    
+    <!-- Message pour les lecteurs -->
+    <div *ngIf="isLecteur()" class="alert alert-info" style="margin-bottom: 15px;">
+      📚 Vous pouvez emprunter les livres disponibles en cliquant sur le bouton "Emprunter"
+    </div>
+    
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Titre</th>
+          <th>Auteur</th>
+          <th>Disponibilité</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let livre of livres">
+          <td>{{ livre.id }}</td>
+          <td>{{ livre.titre }}</td>
+          <td>{{ livre.auteur }}</td>
+          <td>
+            <span [class]="livre.disponible ? 'badge-success' : 'badge-danger'">
+              {{ livre.disponible ? '✅ Disponible' : '❌ Emprunté' }}
+            </span>
+          </td>
+          <td>
+            <!-- ✅ ADMIN: Peut tout faire -->
+            <ng-container *ngIf="isAdmin()">
+              <button (click)="editLivre(livre)" class="btn btn-warning btn-sm">Modifier</button>
+              <button (click)="deleteLivre(livre.id!)" class="btn btn-danger btn-sm">Supprimer</button>
+            </ng-container>
+            
+            <!-- ✅ LECTEUR: Peut seulement emprunter -->
+            <ng-container *ngIf="isLecteur()">
+              <button 
+                (click)="emprunterLivre(livre)" 
+                class="btn btn-primary btn-sm"
+                [disabled]="!livre.disponible"
+                [title]="livre.disponible ? 'Emprunter ce livre' : 'Livre non disponible'">
+                {{ livre.disponible ? '📖 Emprunter' : '🔒 Non disponible' }}
+              </button>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
